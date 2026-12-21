@@ -1,0 +1,12 @@
+# Copy to local.properties (git-ignored) and fill in.
+sdk.dir=/path/to/Android/sdk
+
+# API keys, exposed to the app through BuildConfig
+TMDB_API_KEY=
+TRAKT_CLIENT_ID=
+
+# Optional: sign local release builds with the real key
+# SIGNING_KEYSTORE_PATH=/path/to/release.jks
+# SIGNING_STORE_PASSWORD=
+# SIGNING_KEY_ALIAS=
+# SIGNING_KEY_PASSWORD=
