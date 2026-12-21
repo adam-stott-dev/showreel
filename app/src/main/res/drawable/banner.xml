@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="@color/brand_dark" android:pathData="M0,0h320v180h-320z" />
+    <!-- Film strip -->
+    <path android:fillColor="@color/brand" android:pathData="M40,60h70v60h-70z" />
+    <path android:fillColor="@color/brand_dark" android:pathData="M64,76l24,14l-24,14z" />
+    <!-- Three "rows" -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M130,64h150v12h-150z" />
+    <path android:fillColor="#B3FFFFFF" android:pathData="M130,84h120v12h-120z" />
+    <path android:fillColor="#66FFFFFF" android:pathData="M130,104h90v12h-90z" />
+</vector>

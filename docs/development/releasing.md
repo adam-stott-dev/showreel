@@ -1,0 +1,41 @@
+# CI and releases
+
+## Workflows
+
+| Workflow | Runs on | Does |
+|---|---|---|
+| `ci.yml` | Every pull request | `spotlessCheck`, Android lint, unit tests, debug APK (uploaded as an artifact), docs build |
+| `release.yml` | Push to `main` | Signed release APK published as a GitHub Release `v0.1.<run>` |
+| `docs.yml` | Push to `main` touching `docs/` | Publishes this site to GitHub Pages |
+| `validate-wrapper.yml` | PRs touching the Gradle wrapper | Checks the wrapper JAR is genuine |
+
+Renovate keeps dependencies current. Minor and patch updates merge themselves once CI passes;
+majors and Android Gradle Plugin updates wait for review.
+
+## Branch rules on `main`
+
+- Changes land through pull requests (squash merge only)
+- The **Build, lint and test** and **Docs build** checks must pass
+- No force pushes or deletion
+
+## Release signing
+
+The release workflow needs these repository secrets. Without the keystore it builds nothing and
+logs a warning instead of failing.
+
+| Secret | Value |
+|---|---|
+| `SIGNING_KEYSTORE_BASE64` | The keystore file, base64-encoded |
+| `SIGNING_STORE_PASSWORD` | Keystore password |
+| `SIGNING_KEY_ALIAS` | Key alias |
+| `SIGNING_KEY_PASSWORD` | Key password |
+| `TMDB_API_KEY` | TMDB API key (optional until the TMDB source lands) |
+| `TRAKT_CLIENT_ID` | Trakt client ID (optional until the Trakt source lands) |
+
+Create a keystore once and keep a backup. Losing it means uninstalling the app to upgrade.
+
+```sh
+keytool -genkeypair -v -keystore showreel-release.jks -alias showreel \
+  -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 showreel-release.jks   # paste into SIGNING_KEYSTORE_BASE64
+```
