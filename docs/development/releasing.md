@@ -16,7 +16,14 @@ majors and Android Gradle Plugin updates wait for review.
 
 - Changes land through pull requests (squash merge only)
 - The **Build, lint and test** and **Docs build** checks must pass
-- No force pushes or deletion
+- No force pushes or deletion, linear history
+
+The rules are kept in [`.github/rulesets/main.json`](https://github.com/adam-stott-dev/showreel/blob/main/.github/rulesets/main.json).
+Apply them under **Settings → Rules → Rulesets → New ruleset → Import a ruleset**, or with:
+
+```sh
+gh api -X POST repos/adam-stott-dev/showreel/rulesets --input .github/rulesets/main.json
+```
 
 ## Release signing
 
