@@ -9,8 +9,9 @@
 | `docs.yml` | Push to `main` touching `docs/` | Publishes this site to GitHub Pages |
 | `validate-wrapper.yml` | PRs touching the Gradle wrapper | Checks the wrapper JAR is genuine |
 
-Renovate keeps dependencies current. Minor and patch updates merge themselves once CI passes;
-majors and Android Gradle Plugin updates wait for review.
+Renovate keeps dependencies current. Every Renovate PR, majors included, squash-merges itself
+once the required checks pass. A failing build leaves the PR open for a look.
+Each of those merges also cuts a new release.
 
 ## Branch rules on `main`
 

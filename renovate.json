@@ -14,7 +14,7 @@
     "dependencies"
   ],
   "prConcurrentLimit": 5,
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "packageRules": [
     {
       "description": "AGP, Kotlin and Compose compiler move together",
@@ -44,23 +44,9 @@
       "matchManagers": [
         "pip_requirements"
       ]
-    },
-    {
-      "description": "Auto-merge non-major updates once CI passes",
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest",
-        "pin"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "AGP majors and minors can break the build: review by hand",
-      "matchDepNames": [
-        "com.android.application"
-      ],
-      "automerge": false
     }
-  ]
+  ],
+  "automerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash"
 }

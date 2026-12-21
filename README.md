@@ -65,7 +65,7 @@ cp local.properties.example local.properties   # sdk.dir and API keys, never com
 - **Pull requests** run formatting, Android lint, unit tests and a debug build, and upload the debug APK.
 - **Every merge to `main`** publishes a signed release APK as a GitHub Release (`v0.1.<run>`).
 - **Docs changes on `main`** redeploy the GitHub Pages site.
-- **Renovate** opens weekly dependency PRs; minor and patch updates auto-merge once CI is green.
+- **Renovate** opens weekly dependency PRs, and every one auto-merges once CI is green.
 
 Signing keys and API keys live in repository secrets. See
 [CI and releases](https://adam-stott-dev.github.io/showreel/development/releasing/) for the list.
